@@ -1,0 +1,40 @@
+# -*- conf -*- vi:syntax=dosini
+
+OAUTH2_PROXY_HTTP_ADDRESS=0.0.0.0:4180
+OAUTH2_PROXY_EXCLUDE_LOGGING_PATHS=/ping
+OAUTH2_PROXY_CUSTOM_TEMPLATES_DIR=/config/templates
+
+OAUTH2_PROXY_PROXY_PREFIX=/oauth2
+# For Envoy ExtAuth we use the - proxy mode of oauth2-proxy as the API
+# and not the /oauth2/auth endpoint, because it already includes
+# returning a redirect for unauthenticated requests. Thus, for
+# authenticated requests we configure a fake upstream, so oauth2-proxy
+# returns 200 to Envoy, which then sends the real request to the real backend.
+# Be sure to *not* set `extAuth/http/path`, so that Envoy passes the
+# full URL to oauth2-proxy; this way it knows where to redirect the
+# user after the login flow has completed successfully.
+OAUTH2_PROXY_UPSTREAMS=static://200
+# In - proxy mode unauthenticated requests shall use
+# /oauth2/start directly, not an interstitial /oauth2/sign_in page.
+OAUTH2_PROXY_SKIP_PROVIDER_BUTTON=true
+
+OAUTH2_PROXY_SESSION_STORE_TYPE=redis
+OAUTH2_PROXY_REDIS_CONNECTION_URL=redis://oidc-redis.cluster-infra.svc.cluster.local/0
+
+OAUTH2_PROXY_COOKIE_NAME=set by kustomize
+
+OAUTH2_PROXY_SET_XAUTHREQUEST=true
+
+OAUTH2_PROXY_PROVIDER=oidc
+# https://docs.microsoft.com/en-us/azure/active-directory/develop/v2-protocols-oidc
+# https://login.microsoftonline.com/common/v2.0/.well-known/openid-configuration
+OAUTH2_PROXY_OIDC_ISSUER_URL=https://login.microsoftonline.com/f6fef55b-9aba-48ae-9c6d-7ee8872bd9ed/v2.0
+OAUTH2_PROXY_SCOPE=openid email profile
+OAUTH2_PROXY_OIDC_EMAIL_CLAIM=upn
+OAUTH2_PROXY_OIDC_GROUPS_CLAIM=groups
+OAUTH2_PROXY_EMAIL_DOMAINS=*
+# Support ID token as `Authorization: Bearer`, e.g. for smoketests
+OAUTH2_PROXY_SKIP_JWT_BEARER_TOKENS=true
+# Allow applications to perform a complete logout, via
+# /oauth2/sign_out?rd=https%3A%2F%2Flogin.microsoftonline.com%2Fcommon%2Foauth2%2Fv2.0%2Flogout
+OAUTH2_PROXY_WHITELIST_DOMAINS=login.microsoftonline.com

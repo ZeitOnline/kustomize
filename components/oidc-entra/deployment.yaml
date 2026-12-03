@@ -1,0 +1,64 @@
+kind: Deployment
+apiVersion: apps/v1
+metadata:
+  name: oauth
+  annotations:
+    secret.reloader.stakater.com/auto: "true"
+spec:
+  replicas: 2
+  template:
+    spec:
+      serviceAccountName: baseproject # Provided by tf:baseproject
+      securityContext:
+        fsGroup: 10000 # make volumes readable by `app` user
+        seccompProfile:
+          type: RuntimeDefault
+        runAsNonRoot: true
+        runAsUser: 10000
+        runAsGroup: 10000
+      hostUsers: false
+
+      containers:
+        - name: app
+          image: oauth
+
+          envFrom:
+            - configMapRef:
+                name: oauth
+            - secretRef:
+                name: oauth
+
+          volumeMounts:
+            - mountPath: /config/templates
+              name: templates
+            - mountPath: /tmp # to support readOnlyRootFilesystem
+              name: tmp
+
+          ports:
+            - containerPort: 4180
+              name: http
+
+          readinessProbe:
+            httpGet:
+              path: /ping
+              port: 4180
+
+          resources:
+            requests:
+              cpu: "0.1"
+              memory: "64Mi"
+
+          securityContext:
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - "ALL"
+
+      volumes:
+        - name: templates
+          configMap:
+            name: oauth-templates
+        - name: tmp
+          emptyDir:
+            medium: Memory

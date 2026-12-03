@@ -1,0 +1,7 @@
+kind: Service
+apiVersion: v1
+metadata:
+  name: oauth
+spec:
+  ports:
+    - port: 4180

@@ -1,0 +1,21 @@
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: oauth
+spec:
+  refreshInterval: 1h
+  secretStoreRef:
+    name: baseproject-vault
+    kind: SecretStore
+  data:
+    - secretKey: data
+      remoteRef:
+        key: "set by kustomize"
+  target:
+    template:
+      data:
+        OAUTH2_PROXY_CLIENT_ID: "{{$data := .data | fromJson}}{{$data.client_id}}"
+        OAUTH2_PROXY_CLIENT_SECRET: "{{$data := .data | fromJson}}{{$data.client_secret}}"
+        OAUTH2_PROXY_REDIRECT_URL: "{{$data := .data | fromJson}}{{$data.redirect_url}}"
+        # This is not semantically connected, it's just convenient to store all secrets in vault
+        OAUTH2_PROXY_COOKIE_SECRET: "{{$data := .data | fromJson}}{{$data.oauth_proxy_cookie_secret}}"
