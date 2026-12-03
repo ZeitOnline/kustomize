@@ -16,3 +16,7 @@ configMapGenerator:
   - name: oauth
     envs:
       - config.txt
+  - name: oauth-templates
+    files:
+      - templates/error.html
+      - templates/sign_in.html
