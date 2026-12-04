@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.12.0](https://github.com/ZeitOnline/kustomize/compare/2.11.2...2.12.0) (2026-12-04)
+
+
+### Features
+
+* **oidc-entra:** port from terraform-modules:oidc_ingress [WCM-1970] ([8af3903](https://github.com/ZeitOnline/kustomize/commit/8af3903105d60f2c1ee49f204d707ac64fac7971))
+
 ## [2.11.2](https://github.com/ZeitOnline/kustomize/compare/2.11.1...2.11.2) (2026-11-26)
 
 
