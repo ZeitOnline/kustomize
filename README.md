@@ -11,6 +11,7 @@ This repository contains reusable [kustomize](https://kustomize.io/) components 
 - [nginx-sidecar](components/nginx-sidecar/): puts an nginx sidecar, configured by the project, in front of a service
 - [nightwatch](components/nightwatch/): integrates our "[Nachtwache](https://docs.zeit.de/monitoring/howto/nightwatch/)" tests
 - [oauth2-proxy](components/oauth2-proxy/): integrates [OAuth2 Proxy](https://oauth2-proxy.github.io/oauth2-proxy/) to authenticate against [Keycloak](https://docs.zeit.de/keycloak/)
+- [oidc-entra](components/oidc-entra/): integrates [OAuth2 Proxy](https://oauth2-proxy.github.io/oauth2-proxy/) to authenticate against Microsoft Entra
 - [pg-services](components/pg-services/): provides database credentials as PostgreSQL "[connection service files](https://www.postgresql.org/docs/17/libpq-pgservice.html)"
 - [postgresql](components/postgresql/): provides PostgreSQL database deployments intended for testing
 - [postgrest](components/postgrest/): provides [PostgREST](https://docs.postgrest.org/) deployments
